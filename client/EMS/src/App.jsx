@@ -1,6 +1,6 @@
 import {Toaster} from "react-hot-toast";
-import LoginLanding from "./pages/LoginLanding";
-import {Routes, Route} from "react-router-dom"
+import LoginLanding from "./pages/LoginLanding.jsx";
+import {Routes, Route, Navigate} from "react-router-dom"
 import Layout from "./pages/Layout";
 import Dashboard from "./pages/Dashboard";
 import Employee from "./pages/Employee";
@@ -8,6 +8,7 @@ import Attendance from "./pages/Attendance";
 import Leave from "./pages/Leave";
 import Payslips from "./pages/Payslips";
 import Settings from "./pages/Settings";
+import LoginForm from "./components/LoginForm";
 
 
 const App = () => {
@@ -16,6 +17,10 @@ const App = () => {
     <Toaster/>
     <Routes>
       <Route path="/login" element={<LoginLanding/>} />
+      <Route path="/login/admin"  element={<LoginForm role="Admin"
+      title="Admin Portal" subtitle="Sign in to continue"/>} />
+      <Route path="/login/employee"  element={<LoginForm role="Employee"
+       title="Employee Portal" subtitle="Sign in to continue"/> } />
       <Route element={<Layout/>}>
       <Route path="/dashboard" element={<Dashboard/>}/>
       <Route path="/employees" element={<Employee/>}/>
@@ -25,6 +30,7 @@ const App = () => {
       <Route path="/settings" element={<Settings/>}/>
       </Route>
       <Route path="/prints/payslips/:id" element={<Payslips/>}/>
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
     </>
   )
